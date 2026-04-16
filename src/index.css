@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    background-color: #07070f;
+    color: #f0f0ff;
+    overflow: hidden;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* Scanline overlay */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.06) 2px,
+      rgba(0,0,0,0.06) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #1c1c2e; border-radius: 2px; }
+}
+
+@layer utilities {
+  .glow-chidori  { text-shadow: 0 0 20px #00cfff, 0 0 40px #00cfff88; }
+  .glow-rasengan { text-shadow: 0 0 20px #ff6b00, 0 0 40px #ff6b0088; }
+  .glow-fire     { text-shadow: 0 0 20px #ff2d00, 0 0 40px #ff2d0088; }
+  .glow-shadow   { text-shadow: 0 0 20px #9b59ff, 0 0 40px #9b59ff88; }
+
+  .box-glow-chidori  { box-shadow: 0 0 24px #00cfff44, inset 0 0 16px #00cfff11; }
+  .box-glow-rasengan { box-shadow: 0 0 24px #ff6b0044, inset 0 0 16px #ff6b0011; }
+  .box-glow-fire     { box-shadow: 0 0 24px #ff2d0044, inset 0 0 16px #ff2d0011; }
+  .box-glow-shadow   { box-shadow: 0 0 24px #9b59ff44, inset 0 0 16px #9b59ff11; }
+
+  .font-display { font-family: 'Bebas Neue', cursive; }
+  .font-jp      { font-family: 'Noto Sans JP', sans-serif; }
+  .font-mono    { font-family: 'JetBrains Mono', monospace; }
+}
+
+/* Canvas flicker on activation */
+@keyframes jutsu-flash {
+  0%   { opacity: 1; }
+  10%  { opacity: 0.3; }
+  20%  { opacity: 1; }
+  30%  { opacity: 0.5; }
+  40%  { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+.jutsu-flash { animation: jutsu-flash 0.4s ease-out; }
+
+/* Step indicator pulse */
+@keyframes step-pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.15); }
+}
+
+.step-active { animation: step-pulse 0.5s ease-in-out; }
